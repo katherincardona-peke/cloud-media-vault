@@ -1,0 +1,19 @@
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://neondb_owner:npg_l4DVrX1fedNO@ep-billowing-waterfall-bd2fpyuo-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Archivo {
+  id           Int      @id @default(autoincrement())
+  titulo       String
+  url          String
+  publicId     String
+  tipoArchivo  String
+  tamanoBytes  Int
+  fechaSubida  DateTime @default(now())
+  subidoPor    String?  @default("Anónimo")
+}
