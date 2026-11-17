@@ -21,13 +21,13 @@ function Tarjeta({ archivo, onDelete }) {
   }
 
   return (
-    <article className="card">
+    <article className="card" data-tipo={tipo}>
       <div className="card-media">
         {tipo === 'imagen' && <img src={archivo.url} alt={archivo.titulo} loading="lazy" />}
         {tipo === 'video' && <video src={archivo.url} controls preload="metadata" />}
         {tipo === 'pdf' && (
           <a className="pdf" href={archivo.url} target="_blank" rel="noreferrer">
-            <span style={{ fontSize: '2rem' }}>PDF</span>
+            <strong>PDF</strong>
             <span>Abrir documento</span>
           </a>
         )}
@@ -35,8 +35,9 @@ function Tarjeta({ archivo, onDelete }) {
       </div>
       <div className="card-body">
         <h3>{archivo.titulo}</h3>
-        <p className="meta">{tipo} · {formatBytes(archivo.tamanoBytes)}</p>
-        <p className="meta">{fechaCorta(archivo.fechaSubida)} · {archivo.subidoPor || 'anonimo'}</p>
+        <p className="tipo">{tipo}</p>
+        <p className="meta">{formatBytes(archivo.tamanoBytes)}</p>
+        <p className="meta">Subido el {fechaCorta(archivo.fechaSubida)} por {archivo.subidoPor || 'anonimo'}</p>
         <div className="card-actions">
           <button className="btn btn-ghost" onClick={borrar} disabled={borrando}>
             {borrando ? 'Eliminando…' : 'Eliminar'}
@@ -87,7 +88,7 @@ export default function Gallery({ archivos, cargando, error, onReintentar, onDel
       )}
 
       {!cargando && !error && archivos.length === 0 && (
-        <p className="vacio">Aún no hay archivos. Sube el primero desde el panel de subida.</p>
+        <p className="vacio">La bóveda está vacía. Arrastra tu primer archivo al recuadro de subida.</p>
       )}
 
       {!cargando && !error && archivos.length > 0 && visibles.length === 0 && (

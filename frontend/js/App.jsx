@@ -44,8 +44,11 @@ export default function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Cloud Media Vault</h1>
-        <p>Sube imágenes, videos y PDF a la nube y consúltalos desde la galería.</p>
+        <div>
+          <h1 className="marca">Media Vault</h1>
+          <p>Imágenes, videos y PDF guardados en la nube.</p>
+        </div>
+        <div className="contador">{archivos.length} archivos</div>
       </header>
 
       {alerta && (
