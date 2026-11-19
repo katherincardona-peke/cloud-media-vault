@@ -1,2 +1,10 @@
-.env
+# Dependencias
 node_modules
+
+# Variables de entorno (credenciales reales)
+.env
+.env.*
+!.env.example
+
+# Builds
+dist

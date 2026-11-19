@@ -1,6 +1,7 @@
 datasource db {
   provider = "postgresql"
-  url      = "postgresql://neondb_owner:npg_l4DVrX1fedNO@ep-billowing-waterfall-bd2fpyuo-pooler.c-8.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+  // La cadena de conexión vive solo en backend/.env (nunca en el repositorio).
+  url      = env("DATABASE_URL")
 }
 
 generator client {
@@ -8,12 +9,13 @@ generator client {
 }
 
 model Archivo {
-  id           Int      @id @default(autoincrement())
-  titulo       String
-  url          String
-  publicId     String
-  tipoArchivo  String
-  tamanoBytes  Int
-  fechaSubida  DateTime @default(now())
-  subidoPor    String?  @default("Anónimo")
+  id          Int      @id @default(autoincrement())
+  titulo      String
+  url         String
+  publicId    String   // ruta del objeto dentro del bucket de Supabase
+  tipoArchivo String   // categoría: "imagen" | "video" | "pdf"
+  mimeType    String   @default("application/octet-stream")
+  tamanoBytes Int
+  fechaSubida DateTime @default(now())
+  subidoPor   String?  @default("Anónimo")
 }
