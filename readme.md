@@ -6,11 +6,12 @@ Gestor de activos multimedia en la nube. Permite subir imágenes, videos y PDF (
 
 | Integrante | Rol |
 |---|---|
-| [Nombre completo] | Rol 1: Arquitecto Cloud y Base de Datos |
-| [Nombre completo] | Rol 2: Desarrollador Backend (Ingesta y Subida Cloud) |
-| Ana María Trochez Torres | Rol 3: Desarrollador Backend (Persistencia CRUD y Sincronización) |
-| [Nombre completo] | Rol 4: Desarrollador Frontend (Formulario y Validaciones) |
-| [Nombre completo] | Rol 5: Desarrollador Frontend (Galería, Filtros y QA) |
+| Katherin Vanessa Cardona Salamanca | Rol 1: Arquitecta Cloud y Base de Datos |
+| Javier Lain | Rol 2: Desarrollador Backend (Ingesta y Subida Cloud) |
+| Ana María Trochez Torres | Rol 3: Desarrolladora Backend (Persistencia CRUD y Sincronización) |
+| Harold Alexander Arce Casanova | Roles 4 y 5: Líder de UI/UX y Galería (Formulario, Validaciones, Galería, Filtros y QA) |
+
+> Equipo de 4 integrantes: según el enunciado, los roles 4 y 5 se fusionan en un único líder de UI/UX y Galería.
 
 ## Arquitectura (Ruta B: desacoplada cliente-servidor)
 
